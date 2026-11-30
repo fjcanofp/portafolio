@@ -76,7 +76,22 @@ defaults:
       type: workshops
     values:
       layout: workshop
-
+  - scope:
+      path: "buscar.md"
+    values:
+      noindex: true
+      sitemap: false
+  - scope:
+      path: "aviso-legal.md"
+    values:
+      noindex: true
+      sitemap: false
+  - scope:
+      path: "404.html"
+    values:
+      noindex: true
+      sitemap: false
+      
 plugins:
   - jekyll-feed
   - jekyll-seo-tag

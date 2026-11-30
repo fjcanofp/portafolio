@@ -3,10 +3,16 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  {% seo %}
-  {% unless site.public_indexing %}
-    <meta name="robots" content="noindex, nofollow">
-  {% endunless %}
+{% seo %}
+
+{% if site.public_indexing != true
+   or page.noindex == true
+   or page.published == false
+   or page.visibility == 'private' %}
+
+  <meta name="robots" content="noindex, follow">
+
+{% endif %}
   <meta name="theme-color" content="#090b10">
 
 
