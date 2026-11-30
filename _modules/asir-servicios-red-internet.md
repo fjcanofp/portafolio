@@ -22,10 +22,10 @@ topics:
     url: /docencia/asir/sri/ut00/
 
   - label: DHCP
-    url:
+    unit_order: 1
 
   - label: DNS
-    url:
+    unit_order: 2
 
   - label: Servicios de red
     url:
