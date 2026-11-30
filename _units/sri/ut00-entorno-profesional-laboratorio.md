@@ -355,7 +355,7 @@ En Windows puedes abrir `http://10.37.7.23:8007/` en el navegador. Si Debian no 
 
 **Evidencia técnica mínima:** dos IP correctas, ping desde otro equipo, acceso HTTP, prueba de HTTP detenido y configuración persistente. Los nombres de entrega, rúbricas y plazos se publican en Moodle.
 
-**Transición a UT01:** conserva la IP **fija del servidor** y elimina la IP **manual del cliente** antes de pedir DHCP. Primero [DHCP con Kea](/docencia/asir/sri/ut01/) y, a continuación, [DHCP con Windows Server 2025](/docencia/asir/sri/ut01-windows/) en una red VirtualBox **distinta**, `SRI-W-Pxx`.
+**Transición a UT01:** conserva la IP **fija del servidor** y elimina la IP **manual del cliente** antes de solicitar una configuración automática. Continuaremos con [DHCP con Kea en Debian 13]({{ '/docencia/asir/sri/ut01/' | relative_url }}), trabajando concesiones, reservas, relay y alta disponibilidad.
 
 ### Referencias
 
