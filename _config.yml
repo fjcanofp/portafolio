@@ -10,6 +10,8 @@ timezone: Europe/Madrid
 url: "https://fjcanogra.es"
 baseurl: ""
 
+# SEO: activar únicamente tras verificar sitemap, accesibilidad y Search Console.
+# El valor false mantiene noindex en las páginas HTML; no restringe el acceso.
 public_indexing: false
 
 markdown: kramdown
@@ -76,22 +78,27 @@ defaults:
       type: workshops
     values:
       layout: workshop
+
+  # Páginas HTML necesarias para el sitio, pero no para resultados de búsqueda.
+  # sitemap.xml comparte la política noindex definida aquí.
   - scope:
       path: "buscar.md"
     values:
       noindex: true
       sitemap: false
+
   - scope:
       path: "aviso-legal.md"
     values:
       noindex: true
       sitemap: false
+
   - scope:
       path: "404.html"
     values:
       noindex: true
       sitemap: false
-      
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
