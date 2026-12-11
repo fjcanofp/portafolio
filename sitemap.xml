@@ -1,0 +1,35 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- comment -%}
+    Inventario de páginas HTML elegibles. Durante la fase noindex global
+    sirve como vista previa; robots.txt no lo anuncia hasta abrir el sitio.
+    No incluye archivos estáticos (PDF, imágenes, JS, CSS) ni JSON.
+    Jekyll Sitemap detecta este archivo y no genera otro.
+  {%- endcomment -%}
+  {%- assign candidates = site.html_pages -%}
+  {%- assign collections = site.collections | where_exp: 'collection', 'collection.output != false' -%}
+  {%- for collection in collections -%}
+    {%- assign candidates = candidates | concat: collection.docs -%}
+  {%- endfor -%}
+  {%- assign candidates = candidates | where_exp: 'doc', 'doc.published != false' | where_exp: 'doc', 'doc.noindex != true' | where_exp: 'doc', 'doc.sitemap != false' | where_exp: 'doc', 'doc.visibility != "private"' | sort: 'url' -%}
+  {%- assign emitted = '' | split: ',' -%}
+  {%- for doc in candidates -%}
+    {%- if doc.url and doc.url != '' and doc.url != '/404.html' -%}
+      {%- assign canonical = doc.url | replace: '/index.html', '/' | absolute_url -%}
+      {%- if doc.canonical_url == nil or doc.canonical_url == '' or doc.canonical_url == canonical -%}
+        {%- unless emitted contains canonical -%}
+          {%- assign entry = canonical | split: '|' -%}
+          {%- assign emitted = emitted | concat: entry -%}
+  <url>
+    <loc>{{ canonical | xml_escape }}</loc>
+  </url>
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor %}
+</urlset>
