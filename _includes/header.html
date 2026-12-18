@@ -3,43 +3,45 @@
 
     <a class="brand" href="{{ '/' | relative_url }}">
       <span class="brand-prefix">&gt;</span>
-      <span
-        class="brand-typewrite"
-        id="brand-typewrite"
-        data-text="{{ site.title }}"
-      >
+      <span class="brand-typewrite"
+            id="brand-typewrite"
+            data-text="{{ site.title }}">
         fjcanogra
       </span>
     </a>
 
     <div class="header-right">
 
-      <nav
-        class="site-nav"
-        aria-label="Navegación principal"
-      >
+      <nav class="site-nav"
+           aria-label="Navegación principal">
 
-        <a
-          href="{{ '/docencia/' | relative_url }}"
-          class="{% if page.url contains '/docencia/' %}is-active{% endif %}"
-          {% if page.url contains '/docencia/' %}aria-current="page"{% endif %}
-        >
+        <a href="{{ '/' | relative_url }}"
+           class="{% if page.url == '/' %}is-active{% endif %}"
+           {% if page.url == '/' %}aria-current="page"{% endif %}>
+          Inicio
+        </a>
+
+        <a href="{{ '/docencia/' | relative_url }}"
+           class="{% if page.url contains '/docencia/' %}is-active{% endif %}"
+           {% if page.url == '/docencia/' %}aria-current="page"{% endif %}>
           Docencia
         </a>
 
-        <a
-          href="{{ '/blog/' | relative_url }}"
-          class="{% if page.url contains '/blog/' %}is-active{% endif %}"
-          {% if page.url contains '/blog/' %}aria-current="page"{% endif %}
-        >
+        <a href="{{ '/proyectos/' | relative_url }}"
+           class="{% if page.url contains '/proyectos/' or page.url == '/homelab/' %}is-active{% endif %}"
+           {% if page.url == '/proyectos/' %}aria-current="page"{% endif %}>
+          Proyectos
+        </a>
+
+        <a href="{{ '/blog/' | relative_url }}"
+           class="{% if page.url contains '/blog/' %}is-active{% endif %}"
+           {% if page.url == '/blog/' %}aria-current="page"{% endif %}>
           Blog
         </a>
 
-        <a
-          href="{{ '/sobre-mi/' | relative_url }}"
-          class="{% if page.url == '/sobre-mi/' %}is-active{% endif %}"
-          {% if page.url == '/sobre-mi/' %}aria-current="page"{% endif %}
-        >
+        <a href="{{ '/sobre-mi/' | relative_url }}"
+           class="{% if page.url == '/sobre-mi/' %}is-active{% endif %}"
+           {% if page.url == '/sobre-mi/' %}aria-current="page"{% endif %}>
           Sobre mí
         </a>
 
@@ -47,23 +49,53 @@
 
       <div class="header-tools">
 
-        <button
-          id="theme-toggle"
-          class="theme-toggle"
-          type="button"
-          aria-label="Cambiar tema"
-          title="Cambiar tema"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M9 21h6v-1H9v1Zm3-19a5 5 0 0 0-3.2 8.85c.79.66 1.2 1.37 1.2 2.15V14h4v-1c0-.78.41-1.49 1.2-2.15A5 5 0 0 0 12 2Zm0 2a3 3 0 0 1 1.92 5.31A4.73 4.73 0 0 0 12.2 12h-.4a4.73 4.73 0 0 0-1.72-2.69A3 3 0 0 1 12 4Zm-1 13h2v1h-2v-1Z"
-              fill="currentColor"
-            />
+        <!-- Buscador -->
+        <a class="theme-toggle"
+           href="{{ '/buscar/' | relative_url }}"
+           aria-label="Buscar en la web"
+           title="Buscar">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linecap="round"
+               aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m16 16 5 5"/>
           </svg>
+
+        </a>
+
+        <!-- Cambio de tema -->
+        <button id="theme-toggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Cambiar tema claro u oscuro"
+                title="Cambiar tema">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8"
+               stroke-linecap="round"
+               aria-hidden="true">
+
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2 M12 20v2
+                     M2 12h2 M20 12h2
+                     M4.93 4.93l1.42 1.42
+                     M17.65 17.65l1.42 1.42
+                     M4.93 19.07l1.42-1.42
+                     M17.65 6.35l1.42-1.42"/>
+
+          </svg>
+
         </button>
 
       </div>
 
     </div>
+
   </div>
 </header>
