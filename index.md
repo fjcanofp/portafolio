@@ -1,31 +1,138 @@
 ---
 layout: default
-title: Inicio
-description: Portfolio docente y técnico de Fco. Javier Cano Granado.
+title: Docencia, desarrollo y tecnología
+description: Portfolio de Fco. Javier Cano Granado, ingeniero informático y docente de FP. Recursos de informática, proyectos y experiencias tecnológicas.
 ---
 
-<section class="hero hero-simple">
-  <div class="container">
-    <div class="terminal-card hero-single-card">
-      <div class="terminal-bar">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span>portfolio</span>
+<div class="home-v2">
+
+  <section class="hero home-v2-hero">
+    <div class="container home-v2-grid">
+
+      <div class="home-v2-intro">
+
+        <p class="eyebrow">
+          DOCENCIA · DESARROLLO · TECNOLOGÍA
+        </p>
+
+        <h1>Fco. Javier Cano Granado</h1>
+
+        <p class="home-v2-role">
+          Ingeniero informático y docente de
+          Formación Profesional.
+        </p>
+
+        <p class="lead">
+          Materiales docentes, laboratorios y proyectos
+          de software conectados con la realidad profesional.
+        </p>
+
+        <div class="button-row">
+          <a class="button"
+             href="{{ '/docencia/' | relative_url }}">
+            Explorar docencia
+          </a>
+
+          <a class="button ghost"
+             href="{{ '/sobre-mi/' | relative_url }}">
+            Sobre mí
+          </a>
+        </div>
+
       </div>
 
-      <div class="eyebrow"> DOCENCIA · DESARROLLO · TECNOLOGÍA</div>
+      <aside class="terminal-card home-v2-classroom">
 
-      <h1>Fco. Javier Cano Granado</h1>
+        <h2>Acceso a mis módulos</h2>
 
-      <p class="lead hero-short">
-       Docente de FP en Informática, desarrollador y mentor.
-       Comparto materiales, proyectos y experiencias sobre programación, bases de datos, sistemas e inteligencia artificial.
-      </p>
+        <a class="home-v2-course"
+           href="{{ '/docencia/smr/ser/' | relative_url }}">
 
-      <div class="button-row">
-        <a class="button" href="{{ '/docencia/' | relative_url }}">Docencia</a>
-        <a class="button ghost" href="{{ '/blog/' | relative_url }}" >Entrar al blog</a>
-      </div>
-      {% comment %} <a class="hero-updates-link" href="{{ '/novedades/' | relative_url }}">  Ver últimas actualizaciones → </a>{% endcomment %}
+          <span class="home-v2-course-code">SER</span>
+
+          <span>
+            <strong>Servicios en Red</strong>
+            <small>2.º SMR</small>
+          </span>
+
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a class="home-v2-course"
+           href="{{ '/docencia/asir/sri/' | relative_url }}">
+
+          <span class="home-v2-course-code">SRI</span>
+
+          <span>
+            <strong>Servicios de Red e Internet</strong>
+            <small>2.º ASIR</small>
+          </span>
+
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a class="home-v2-course"
+           href="{{ '/docencia/asir/iaw/' | relative_url }}">
+
+          <span class="home-v2-course-code">IAW</span>
+
+          <span>
+            <strong>Implantación de Aplicaciones Web</strong>
+            <small>2.º ASIR</small>
+          </span>
+
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a class="home-v2-all"
+           href="{{ '/docencia/' | relative_url }}">
+          Ver todos los ciclos y módulos →
+        </a>
+
+      </aside>
+
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="section">
+    <div class="container home-v2-features">
+
+      <article class="card home-v2-feature">
+        <h2>Proyectos propios</h2>
+
+        <p>
+          HomeLab &amp; EduAI Lab, FinLab y LinguaTrack.
+          Experimentación, innovación y desarrollo
+          de soluciones tecnológicas.
+        </p>
+
+        <a href="{{ '/proyectos/' | relative_url }}">
+          Explorar proyectos →
+        </a>
+      </article>
+
+      {% assign latest_post = site.posts.first %}
+      {% if latest_post %}
+
+      <article class="card home-v2-feature">
+
+        <h2>Último artículo</h2>
+
+        <small>
+          {{ latest_post.date | date: "%d/%m/%Y" }}
+        </small>
+
+        <h3>{{ latest_post.title | escape }}</h3>
+
+        <a href="{{ latest_post.url | relative_url }}">
+          Leer artículo →
+        </a>
+
+      </article>
+
+      {% endif %}
+
+    </div>
+  </section>
+
+</div>
