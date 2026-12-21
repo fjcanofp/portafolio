@@ -128,13 +128,45 @@ layout: default
 {{ page.title }}
 </h1>
 
+
 {% if page.summary %}
 <p class="lead">
   {{ page.summary }}
 </p>
 {% endif %}
 
+<div class="unit-actions">
+  <button
+    type="button"
+    class="unit-print-button"
+    onclick="window.print()"
+    title="Imprimir o guardar la unidad como PDF"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M6 9V2h12v7"/>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5
+               a2 2 0 0 1 2-2h16
+               a2 2 0 0 1 2 2v5
+               a2 2 0 0 1-2 2h-2"/>
+      <path d="M6 14h12v8H6z"/>
+    </svg>
+    Imprimir / PDF
+  </button>
+</div>
+
 {% if page.toc %}
+
 
 <details class="mobile-toc">
 
