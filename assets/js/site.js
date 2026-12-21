@@ -283,7 +283,8 @@ document
       posts: "Artículo",
       units: "Unidad",
       modules: "Módulo",
-      cycles: "Ciclo"
+      cycles: "Ciclo",
+      pages: "Página"
     };
 
 
