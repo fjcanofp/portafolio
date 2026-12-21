@@ -48,6 +48,35 @@ document.querySelectorAll(".prose table").forEach((table) => {
   wrapper.appendChild(table);
 
 });
+
+/* =========================================
+   DOCENCIA V2 · AMPLIAR DIAGRAMAS
+========================================= */
+
+document.querySelectorAll(
+  '.unit-page .prose img[src*="/assets/docencia/"]'
+).forEach((img) => {
+
+  if (img.closest("a, button, picture")) return;
+
+  const link = document.createElement("a");
+  const name = img.alt.trim() || "Diagrama";
+
+  link.className = "diagram-link";
+  link.href = img.src;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.title = "Abrir a tamaño completo en otra pestaña";
+
+  link.setAttribute(
+    "aria-label",
+    name + ". " + link.title
+  );
+
+  img.before(link);
+  link.append(img);
+
+});
 /* =========================================
    COPIAR BLOQUES DE CÓDIGO
 ========================================= */
