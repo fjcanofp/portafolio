@@ -1,34 +1,35 @@
+
 ---
 layout: null
 permalink: /search.json
 ---
 
+{% assign public_pages = "" | split: "," %}
+{% assign allowed_urls = "/docencia/|/proyectos/|/homelab/" | split: "|" %}
+
+{% for allowed_url in allowed_urls %}
+  {% assign selected_pages = site.pages | where: "url", allowed_url %}
+  {% assign public_pages = public_pages | concat: selected_pages %}
+{% endfor %}
+
+{% assign searchable = site.posts
+  | concat: site.units
+  | concat: site.modules
+  | concat: site.cycles
+  | concat: public_pages
+  | where_exp: "item", "item.published != false"
+  | where_exp: "item", "item.visibility != 'private'"
+  | where_exp: "item", "item.search_exclude != true"
+%}
+
 [
-{% assign searchable_units = site.units
-   | where_exp: "unit", "unit.published != false"
-%}
-
-{% assign searchable =
-   site.posts
-   | concat: searchable_units
-   | concat: site.modules
-   | concat: site.cycles
-%}
-
 {% for item in searchable %}
+  {
+    "title": {{ item.title | jsonify }},
+    "url": {{ item.url | relative_url | jsonify }},
+    "type": {{ item.collection | default: "pages" | jsonify }},
 
-{
-  "title":
-    {{ item.title | jsonify }},
-
-  "url":
-    {{ item.url | relative_url | jsonify }},
-
-  "type":
-    {{ item.collection | jsonify }},
-
-  "description":
-    {{
+    "description": {{
       item.description
       | default: item.summary
       | default: item.excerpt
@@ -38,17 +39,13 @@ permalink: /search.json
       | jsonify
     }},
 
-  "content":
-    {{
+    "content": {{
       item.content
       | strip_html
       | strip_newlines
       | truncate: 1500
       | jsonify
     }}
-}
-
-{% unless forloop.last %},{% endunless %}
-
+  }{% unless forloop.last %},{% endunless %}
 {% endfor %}
 ]
