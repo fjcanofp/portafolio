@@ -19,5 +19,8 @@ tech:
   - Git
   - depuración
 
+noindex: true
+sitemap: false
+
 permalink: /docencia/daw/programacion/
 ---
