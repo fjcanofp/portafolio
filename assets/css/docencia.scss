@@ -922,3 +922,82 @@
     font-size: .85rem;
   }
 }
+
+/* =========================================
+   DOCENCIA V2 · TARJETAS DE UNIDADES
+========================================= */
+
+.unit-index .unit-card {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  margin: .85rem 0;
+  gap: 1.2rem;
+  transition:
+    border-color .2s ease,
+    background .2s ease;
+}
+
+.unit-index .unit-card:hover,
+.unit-index .unit-card:focus-visible {
+  border-color: var(--accent);
+  background: var(--panel-2);
+}
+
+.unit-card .unit-order {
+  padding: .45rem .65rem;
+  border-radius: 8px;
+  background: rgba(13, 242, 70, .08);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .unit-card .unit-order {
+  color: #08752c;
+}
+
+.unit-card strong {
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.unit-card small {
+  margin-top: .35rem;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.unit-arrow {
+  color: var(--muted);
+  font-size: 1.25rem;
+  transition: transform .2s ease;
+}
+
+.unit-card:hover .unit-arrow {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+@media (max-width: 600px) {
+
+  .unit-index .unit-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .65rem;
+    padding: 1rem;
+  }
+
+  .unit-card .unit-order {
+    justify-self: start;
+  }
+
+  .unit-card div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .unit-card .unit-arrow {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+}
