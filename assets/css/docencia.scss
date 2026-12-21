@@ -831,3 +831,24 @@
   }
 
 }
+
+/* =========================================
+   DOCENCIA V2 · NAVEGACIÓN DINÁMICA
+========================================= */
+
+#unit-top,
+.unit-page .prose [id] {
+  scroll-margin-top:
+    calc(var(--header-height, 90px) + 1rem);
+}
+
+@media (min-width: 851px) {
+
+  .doc-sidebar {
+    top: calc(var(--header-height, 74px) + 1rem);
+
+    max-height:
+      calc(100vh - var(--header-height, 74px) - 2rem);
+  }
+
+}
