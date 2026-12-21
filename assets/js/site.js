@@ -297,29 +297,35 @@ document
         .replace(/'/g, "&#039;");
 
 
-    fetch("/search.json")
-      .then((response) => {
-
-        if (!response.ok) {
-          throw new Error("No se pudo cargar el índice de búsqueda.");
-        }
-
-        return response.json();
-
-      })
-      .then((data) => {
-
-        searchIndex = data;
-
-      })
-      .catch(() => {
-
-        if (searchStatus) {
-          searchStatus.textContent =
-            "El buscador no está disponible temporalmente.";
-        }
-
-      });
+  searchInput.disabled = true;
+  
+  if (searchStatus) {
+    searchStatus.textContent = "Cargando buscador...";
+  }
+  
+  fetch("/search.json")
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("No se pudo cargar el índice.");
+      }
+  
+      return response.json();
+    })
+    .then((data) => {
+      if (!Array.isArray(data)) {
+        throw new Error("Índice de búsqueda no válido.");
+      }
+  
+      searchIndex = data;
+      searchInput.disabled = false;
+      searchInput.dispatchEvent(new Event("input"));
+    })
+    .catch(() => {
+      if (searchStatus) {
+        searchStatus.textContent =
+          "El buscador no está disponible temporalmente.";
+      }
+    });
 
 
     const normalize = (text) =>
