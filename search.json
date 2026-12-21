@@ -33,7 +33,7 @@ permalink: /search.json
       | default: item.summary
       | default: item.excerpt
       | strip_html
-      | strip_newlines
+      | normalize_whitespace
       | truncate: 240
       | jsonify
     }},
@@ -41,8 +41,7 @@ permalink: /search.json
     "content": {{
       item.content
       | strip_html
-      | strip_newlines
-      | truncate: 1500
+      | normalize_whitespace
       | jsonify
     }}
   }{% unless forloop.last %},{% endunless %}
