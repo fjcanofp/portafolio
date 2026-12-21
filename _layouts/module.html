@@ -13,19 +13,14 @@ layout: default
    | where_exp: "unit", "unit.visibility != 'private'"
    | sort: "order" %}
 
-
 <article class="page-shell">
 
   <div class="container">
 
-    <!-- =========================
-         BREADCRUMBS
-    ========================== -->
+    <!-- BREADCRUMBS -->
 
-    <nav
-      class="breadcrumbs"
-      aria-label="Ruta de navegación"
-    >
+    <nav class="breadcrumbs"
+         aria-label="Ruta de navegación">
 
       <a href="{{ '/docencia/' | relative_url }}">
         Docencia
@@ -45,58 +40,41 @@ layout: default
 
     </nav>
 
+    <div class="doc-layout"
+         {% if module_units.size == 0 %}
+         style="grid-template-columns: minmax(0, 1fr);"
+         {% endif %}>
 
-    <div class="doc-layout">
+      <!-- SIDEBAR -->
 
+      {% if module_units.size > 0 %}
 
-      <!-- =========================
-           SIDEBAR
-      ========================== -->
+        <aside class="doc-sidebar">
 
-      <aside class="doc-sidebar">
+          <h2>{{ page.short_title }}</h2>
 
-        <h2>
-          {{ page.short_title }}
-        </h2>
-
-
-        {% if module_units.size > 0 %}
-
-          <nav
-            class="unit-tree"
-            aria-label="Unidades de {{ page.title }}"
-          >
+          <nav class="unit-tree"
+               aria-label="Unidades de {{ page.title | escape }}">
 
             {% for unit in module_units %}
 
               <a href="{{ unit.url | relative_url }}">
-                {{ unit.title }}
+                {{ unit.title | escape }}
               </a>
 
             {% endfor %}
 
           </nav>
 
-        {% else %}
+        </aside>
 
-          <p class="sidebar-empty">
-            No hay unidades publicadas todavía.
-          </p>
+      {% endif %}
 
-        {% endif %}
-
-      </aside>
-
-
-      <!-- =========================
-           CONTENIDO PRINCIPAL
-      ========================== -->
+      <!-- CONTENIDO PRINCIPAL -->
 
       <section class="doc-content">
 
-        <h1>
-          {{ page.title }}
-        </h1>
+        <h1>{{ page.title }}</h1>
 
         {% if page.summary %}
 
@@ -106,10 +84,7 @@ layout: default
 
         {% endif %}
 
-
-        <!-- =========================
-             AULA VIRTUAL
-        ========================== -->
+        <!-- AULA VIRTUAL -->
 
         {% if page.virtual_classroom %}
 
@@ -131,13 +106,10 @@ layout: default
 
             </div>
 
-
-            <a
-              class="button module-classroom__button"
-              href="{{ page.virtual_classroom.url }}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a class="button module-classroom__button"
+               href="{{ page.virtual_classroom.url }}"
+               target="_blank"
+               rel="noopener noreferrer">
               Acceder al aula ↗
             </a>
 
@@ -145,23 +117,19 @@ layout: default
 
         {% endif %}
 
-
-        <!-- =========================
-             TEMAS DEL MÓDULO
-        ========================== -->
+        <!-- TEMAS DEL MÓDULO -->
 
         {% if page.topics %}
 
-          <div
-            class="chip-row"
-            aria-label="Temas del módulo"
-          >
+          <div class="chip-row"
+               aria-label="Temas del módulo">
 
             {% for topic in page.topics %}
 
               {% assign topic_url = topic.url %}
 
               {% if topic.unit_order != nil %}
+
                 {% assign topic_unit = module_units
                    | where: "order", topic.unit_order
                    | first %}
@@ -171,23 +139,20 @@ layout: default
                 {% else %}
                   {% assign topic_url = nil %}
                 {% endif %}
+
               {% endif %}
 
               {% if topic_url %}
 
-                <a
-                  class="chip chip--link"
-                  href="{{ topic_url | relative_url }}"
-                >
+                <a class="chip chip--link"
+                   href="{{ topic_url | relative_url }}">
                   {{ topic.label }}
                 </a>
 
               {% else %}
 
-                <span
-                  class="chip chip--disabled"
-                  title="Contenido próximamente"
-                >
+                <span class="chip chip--disabled"
+                      title="Contenido próximamente">
                   {{ topic.label }}
                 </span>
 
@@ -197,10 +162,7 @@ layout: default
 
           </div>
 
-
         {% elsif page.tech %}
-
-          <!-- Compatibilidad temporal con módulos antiguos -->
 
           <div class="chip-row">
 
@@ -216,10 +178,7 @@ layout: default
 
         {% endif %}
 
-
-        <!-- =========================
-             CONTENIDO DEL .MD
-        ========================== -->
+        <!-- CONTENIDO DEL MARKDOWN -->
 
         <div class="prose">
 
@@ -227,74 +186,76 @@ layout: default
 
         </div>
 
-
-        <!-- =========================
-             LISTADO DE UNIDADES
-        ========================== -->
+        <!-- LISTADO DE UNIDADES -->
 
         <section class="unit-index">
 
-  {% if module_units.size > 0 %}
+          {% if module_units.size > 0 %}
 
-    <h2>Unidades y contenidos</h2>
+            <h2>Unidades y contenidos</h2>
 
-    {% for unit in module_units %}
+            {% for unit in module_units %}
 
-      {% assign prefix = unit.unit | append: " · " %}
-      {% assign card_title = unit.title | remove_first: prefix %}
+              {% assign prefix = unit.unit | append: " · " %}
+              {% assign card_title = unit.title | remove_first: prefix %}
 
-      <a class="unit-card"
-         href="{{ unit.url | relative_url }}">
+              <a class="unit-card"
+                 href="{{ unit.url | relative_url }}">
 
-        <span class="unit-order">
-          {{ unit.unit | escape }}
-        </span>
+                <span class="unit-order">
+                  {{ unit.unit | escape }}
+                </span>
 
-        <div>
+                <div>
 
-          <strong>
-            {{ card_title | escape }}
+                  <strong>
 
-            {% if unit.tags contains "debian"
-               or unit.tags contains "debian13"
-               or unit.tags contains "debian-13" %}
-              {% unless card_title contains "Linux"
-                 or card_title contains "Debian" %}
-                · Linux
-              {% endunless %}
-            {% endif %}
-          </strong>
+                    {{ card_title | escape }}
 
-          {% if unit.summary %}
-            <small>
-              {{ unit.summary | escape }}
-            </small>
+                    {% if unit.tags contains "debian"
+                       or unit.tags contains "debian13"
+                       or unit.tags contains "debian-13" %}
+
+                      {% unless card_title contains "Linux"
+                         or card_title contains "Debian" %}
+                        · Linux
+                      {% endunless %}
+
+                    {% endif %}
+
+                  </strong>
+
+                  {% if unit.summary %}
+
+                    <small>
+                      {{ unit.summary | escape }}
+                    </small>
+
+                  {% endif %}
+
+                </div>
+
+                <span class="unit-arrow" aria-hidden="true">
+                  →
+                </span>
+
+              </a>
+
+            {% endfor %}
+
+          {% else %}
+
+            <p>
+              Los materiales de este módulo están en preparación.
+            </p>
+
+            <a href="{{ cycle.url | relative_url }}">
+              ← Explorar otros módulos
+            </a>
+
           {% endif %}
 
-        </div>
-
-        <span class="unit-arrow" aria-hidden="true">
-          →
-        </span>
-
-      </a>
-
-    {% endfor %}
-
-  {% else %}
-
-    <p>
-      Los materiales de este módulo están en preparación.
-    </p>
-
-    <a href="{{ cycle.url | relative_url }}">
-      ← Explorar otros módulos
-    </a>
-
-  {% endif %}
-
-</section>
-
+        </section>
 
       </section>
 
