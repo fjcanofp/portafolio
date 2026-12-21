@@ -1001,3 +1001,83 @@ html[data-theme="light"] .unit-card .unit-order {
   }
 
 }
+
+/* =========================================
+   DOCENCIA V2 · LEGIBILIDAD Y ACCESIBILIDAD
+========================================= */
+
+.doc-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+.doc-sidebar::-webkit-scrollbar {
+  width: 7px;
+}
+
+.doc-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.doc-sidebar::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 8px;
+}
+
+.doc-sidebar a {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.doc-sidebar a:focus-visible,
+.mobile-toc a:focus-visible,
+.unit-card:focus-visible,
+.unit-pager a:focus-visible,
+.carousel-button:focus-visible,
+.back-to-top:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+.section-tree a.is-current-section {
+  border-left: 2px solid var(--accent);
+  padding-left: .5rem;
+}
+
+/* Altura disponible del índice lateral */
+
+@media (min-width: 851px) {
+
+  .doc-sidebar {
+    max-height:
+      calc(100dvh - var(--header-height, 90px) - 2rem);
+  }
+
+}
+
+/* Facilitar la lectura de párrafos extensos */
+
+.unit-page .prose p,
+.unit-page .prose li {
+  line-height: 1.75;
+}
+
+/* Respetar preferencias de accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cycle-grid,
+  .module-grid {
+    scroll-behavior: auto;
+  }
+
+  .unit-card,
+  .unit-arrow,
+  .diagram-link,
+  .back-to-top {
+    transition: none;
+  }
+
+}
