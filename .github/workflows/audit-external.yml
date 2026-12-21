@@ -1,0 +1,42 @@
+name: Audit external links
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  external-links:
+    name: Check external links
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Build Jekyll site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Check external links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --scheme https
+            --scheme http
+            --exclude '^https?://fjcanogra\.es(/|$)'
+            --timeout 20
+            --max-retries 2
+            --max-concurrency 8
+            --no-progress
+            './_site/**/*.html'
+          fail: false
