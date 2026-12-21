@@ -1,17 +1,24 @@
 title: fjcanogra
+tagline: "Docencia, desarrollo y tecnología"
+
 author:
-  name: Fco. Javier Cano Granado
+  name: Francisco Javier Cano Granado
+
 email: "contacto@fjcanogra.es"
+
 description: >-
-  Portfolio docente y técnico de Fco. Javier Cano Granado: Formación Profesional de Informática,
-  módulos, talleres, artículos y materiales propios.
-lang: es
+  Portafolio docente y técnico de Francisco Javier Cano Granado,
+  ingeniero informático y profesor de Formación Profesional.
+  Materiales de SMR, ASIR y DAW, programación, sistemas,
+  redes, servicios de Internet y proyectos tecnológicos.
+
+lang: es_ES
 timezone: Europe/Madrid
 url: "https://fjcanogra.es"
 baseurl: ""
 
-# SEO: activar únicamente tras verificar sitemap, accesibilidad y Search Console.
-# El valor false mantiene noindex en las páginas HTML; no restringe el acceso.
+logo: /assets/img/profile/fjcano-profesional.jpg
+
 public_indexing: false
 
 markdown: kramdown
