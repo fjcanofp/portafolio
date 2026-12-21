@@ -7,12 +7,15 @@ layout: default
    | first %}
 
 {% assign module = site.modules
+   | where: "cycle_key", page.cycle_key
    | where: "module_key", page.module_key
    | first %}
 
 {% assign module_units = site.units
+   | where: "cycle_key", page.cycle_key
    | where: "module_key", page.module_key
    | where_exp: "unit", "unit.published != false"
+   | where_exp: "unit", "unit.visibility != 'private'"
    | sort: "order" %}
 
 {% assign rights = site.data.licenses[page.rights] %}
