@@ -430,29 +430,84 @@ document
         }
 
 
-        const matches =
-          searchIndex
-            .filter((item) => {
 
-              const haystack =
-                normalize(
-                  `${item.title}
-                   ${item.description}
-                   ${item.content}`
-                );
+        const terms = [...new Set(
+          query.split(/\s+/).filter(Boolean)
+        )];
 
-              return haystack.includes(query);
+        const ranked = searchIndex
+          .map((item) => {
 
-            })
-            .slice(0, 20);
+            const title = normalize(item.title);
+            const description = normalize(item.description);
+            const content = normalize(item.content);
 
+            const haystack =
+              `${title} ${description} ${content}`;
+
+            const isMatch = terms.every(
+              term => haystack.includes(term)
+            );
+
+            if (!isMatch) {
+              return null;
+            }
+
+            let score = 0;
+
+            terms.forEach((term) => {
+
+              if (title.includes(term)) {
+                score += 10;
+              }
+
+              if (description.includes(term)) {
+                score += 5;
+              }
+
+              if (content.includes(term)) {
+                score += 1;
+              }
+
+            });
+
+            if (title.includes(query)) {
+              score += 20;
+            }
+
+            return { item, score };
+
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.score - a.score);
+
+        const totalMatches = ranked.length;
+
+        const matches = ranked
+          .slice(0, 20)
+          .map(entry => entry.item);
 
         if (searchStatus) {
 
-          searchStatus.textContent =
-            matches.length === 1
-              ? "1 resultado encontrado."
-              : `${matches.length} resultados encontrados.`;
+          if (totalMatches === 0) {
+
+            searchStatus.textContent =
+              "No se encontraron resultados.";
+
+          } else if (totalMatches === 1) {
+
+            searchStatus.textContent =
+              "1 resultado encontrado.";
+
+          } else {
+
+            searchStatus.textContent =
+              `${totalMatches} resultados encontrados.` +
+              (totalMatches > 20
+                ? " Mostrando los primeros 20."
+                : "");
+
+          }
 
         }
 
