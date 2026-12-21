@@ -775,3 +775,59 @@
   }
 
 }
+
+/* =========================================
+   DOCENCIA V2 · NAVEGACIÓN RESPONSIVE
+========================================= */
+
+.doc-content,
+.doc-sidebar {
+  min-width: 0;
+}
+
+.unit-card {
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+}
+
+.unit-card strong,
+.unit-card small {
+  overflow-wrap: anywhere;
+}
+
+.unit-page .prose [id] {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 850px) {
+
+  .doc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .unit-pager {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .unit-pager__next {
+    display: block;
+  }
+
+  .unit-pager__link,
+  .unit-pager__link--next {
+    width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .unit-page .prose [id] {
+    scroll-margin-top: 150px;
+  }
+
+  .unit-card {
+    gap: .65rem;
+    padding: .8rem;
+  }
+
+}
