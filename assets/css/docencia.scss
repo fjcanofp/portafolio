@@ -852,3 +852,73 @@
   }
 
 }
+
+/* =========================================
+   DOCENCIA V2 · DIAGRAMAS
+========================================= */
+
+.diagram-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color .2s ease;
+}
+
+.diagram-link:hover,
+.diagram-link:focus-visible {
+  border-color: var(--accent);
+}
+
+.diagram-link img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+
+/* =========================================
+   DOCENCIA V2 · CÓDIGO
+========================================= */
+
+.unit-page .prose code {
+  overflow-wrap: anywhere;
+  font-size: .9em;
+}
+
+.unit-page .code-block {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.unit-page .prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  line-height: 1.65;
+  tab-size: 4;
+  scrollbar-width: thin;
+}
+
+.unit-page .prose pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+@media screen {
+  .unit-page .prose pre code {
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+}
+
+@media (max-width: 700px) {
+  .unit-page .prose pre {
+    font-size: .85rem;
+  }
+}
