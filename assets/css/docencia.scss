@@ -769,7 +769,7 @@
 @media (min-width: 1600px) {
 
   .unit-page .container {
-    max-width: 1560px;
+    --max: 1560px;
   }
 
   .doc-layout {
@@ -784,7 +784,7 @@
 @media (min-width: 2200px) {
 
   .unit-page .container {
-    max-width: 1760px;
+    --max: 1560px;
   }
 
   .doc-layout {
@@ -1298,6 +1298,7 @@ html[data-theme="light"] .unit-card .unit-order {
     overflow-wrap: anywhere;
   }
 
+  .unit-page .table-scroll,
   .unit-page .table-wrap,
   .unit-page .table-wrapper {
     overflow: visible !important;
