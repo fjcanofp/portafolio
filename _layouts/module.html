@@ -234,47 +234,66 @@ layout: default
 
         <section class="unit-index">
 
-          <h2>
-            Unidades y contenidos
-          </h2>
+  {% if module_units.size > 0 %}
 
+    <h2>Unidades y contenidos</h2>
 
-          {% for unit in module_units %}
+    {% for unit in module_units %}
 
-            <a
-              class="unit-card"
-              href="{{ unit.url | relative_url }}"
-            >
+      {% assign prefix = unit.unit | append: " · " %}
+      {% assign card_title = unit.title | remove_first: prefix %}
 
-              <span class="unit-order">
-                {{ unit.order }}
-              </span>
+      <a class="unit-card"
+         href="{{ unit.url | relative_url }}">
 
-              <div>
+        <span class="unit-order">
+          {{ unit.unit | escape }}
+        </span>
 
-                <strong>
-                  {{ unit.title }}
-                </strong>
+        <div>
 
-                {% if unit.summary %}
+          <strong>
+            {{ card_title | escape }}
 
-                  <small>
-                    {{ unit.summary }}
-                  </small>
+            {% if unit.tags contains "debian"
+               or unit.tags contains "debian13"
+               or unit.tags contains "debian-13" %}
+              {% unless card_title contains "Linux"
+                 or card_title contains "Debian" %}
+                · Linux
+              {% endunless %}
+            {% endif %}
+          </strong>
 
-                {% endif %}
+          {% if unit.summary %}
+            <small>
+              {{ unit.summary | escape }}
+            </small>
+          {% endif %}
 
-              </div>
+        </div>
 
-              <span aria-hidden="true">
-                →
-              </span>
+        <span class="unit-arrow" aria-hidden="true">
+          →
+        </span>
 
-            </a>
+      </a>
 
-          {% endfor %}
+    {% endfor %}
 
-        </section>
+  {% else %}
+
+    <p>
+      Los materiales de este módulo están en preparación.
+    </p>
+
+    <a href="{{ cycle.url | relative_url }}">
+      ← Explorar otros módulos
+    </a>
+
+  {% endif %}
+
+</section>
 
 
       </section>
