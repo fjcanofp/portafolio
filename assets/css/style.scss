@@ -1064,23 +1064,6 @@ html:not([lang]) .lang-block.lang-en {
 }
 
 @media (max-width: 920px) {
-  .topbar {
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-
-  .header-right {
-    width: 100%;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .site-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-  }
 
   .about-hero {
     grid-template-columns: 1fr;
