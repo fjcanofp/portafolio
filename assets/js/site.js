@@ -1,5 +1,28 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+  /* =========================================
+   ALTURA DINÁMICA DE LA CABECERA
+========================================= */
+
+const siteHeader = document.querySelector(".site-header");
+
+if (siteHeader) {
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty(
+      "--header-height",
+      `${siteHeader.offsetHeight}px`
+    );
+  };
+
+  updateHeaderHeight();
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+  } else {
+    window.addEventListener("resize", updateHeaderHeight);
+  }
+}
+  
 const prefersReducedMotion =
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
