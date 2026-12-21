@@ -1,0 +1,39 @@
+name: Preview site V2
+
+on:
+  push:
+    branches:
+      - "rediseñoV2f2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  preview:
+    name: Build preview
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Build Jekyll site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Upload preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: portafolio-preview-v2
+          path: ./_site
+          retention-days: 7
+          include-hidden-files: true
