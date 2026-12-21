@@ -4,7 +4,27 @@ const prefersReducedMotion =
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* =========================================
+   TABLAS RESPONSIVE
+========================================= */
 
+document.querySelectorAll(".prose table").forEach((table) => {
+
+  if (table.parentElement.classList.contains("table-scroll")) {
+    return;
+  }
+
+  const wrapper = document.createElement("div");
+
+  wrapper.className = "table-scroll";
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute("role", "region");
+  wrapper.setAttribute("aria-label", "Tabla desplazable");
+
+  table.parentNode.insertBefore(wrapper, table);
+  wrapper.appendChild(table);
+
+});
 /* =========================================
    COPIAR BLOQUES DE CÓDIGO
 ========================================= */
