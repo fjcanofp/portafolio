@@ -19,6 +19,9 @@ tech:
   - MariaDB
   - modelo relacional
 
+noindex: true
+sitemap: false
+
 permalink: /docencia/daw/bbdd/
 ---
 

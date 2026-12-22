@@ -765,13 +765,562 @@
    DOCENCIA · ESCRITORIOS GRANDES
 ========================================= */
 
+
 @media (min-width: 1600px) {
+
+  .unit-page .container {
+    --max: 1560px;
+  }
 
   .doc-layout {
     grid-template-columns:
-      300px minmax(0, 1fr);
+      320px minmax(0, 1fr);
 
     gap: 2.5rem;
+  }
+
+}
+
+@media (min-width: 2200px) {
+
+  .unit-page .container {
+    --max: 1560px;
+  }
+
+  .doc-layout {
+    grid-template-columns:
+      350px minmax(0, 1fr);
+
+    gap: 3rem;
+  }
+
+}
+
+
+/* =========================================
+   DOCENCIA V2 · NAVEGACIÓN RESPONSIVE
+========================================= */
+
+.doc-content,
+.doc-sidebar {
+  min-width: 0;
+}
+
+.unit-card {
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+}
+
+.unit-card strong,
+.unit-card small {
+  overflow-wrap: anywhere;
+}
+
+.unit-page .prose [id] {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 850px) {
+
+  .doc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .unit-pager {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .unit-pager__next {
+    display: block;
+  }
+
+  .unit-pager__link,
+  .unit-pager__link--next {
+    width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .unit-page .prose [id] {
+    scroll-margin-top: 150px;
+  }
+
+  .unit-card {
+    gap: .65rem;
+    padding: .8rem;
+  }
+
+}
+
+/* =========================================
+   DOCENCIA V2 · NAVEGACIÓN DINÁMICA
+========================================= */
+
+#unit-top,
+.unit-page .prose [id] {
+  scroll-margin-top:
+    calc(var(--header-height, 90px) + 1rem);
+}
+
+@media (min-width: 851px) {
+
+  .doc-sidebar {
+    top: calc(var(--header-height, 74px) + 1rem);
+
+    max-height:
+      calc(100vh - var(--header-height, 74px) - 2rem);
+  }
+
+}
+
+/* =========================================
+   DOCENCIA V2 · DIAGRAMAS
+========================================= */
+
+.diagram-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color .2s ease;
+}
+
+.diagram-link:hover,
+.diagram-link:focus-visible {
+  border-color: var(--accent);
+}
+
+.diagram-link img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+
+/* =========================================
+   DOCENCIA V2 · CÓDIGO
+========================================= */
+
+.unit-page .prose code {
+  overflow-wrap: anywhere;
+  font-size: .9em;
+}
+
+.unit-page .code-block {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.unit-page .prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  line-height: 1.65;
+  tab-size: 4;
+  scrollbar-width: thin;
+}
+
+.unit-page .prose pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+@media screen {
+  .unit-page .prose pre code {
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+}
+
+@media (max-width: 700px) {
+  .unit-page .prose pre {
+    font-size: .85rem;
+  }
+}
+
+/* =========================================
+   DOCENCIA V2 · TARJETAS DE UNIDADES
+========================================= */
+
+.unit-index .unit-card {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  margin: .85rem 0;
+  gap: 1.2rem;
+  transition:
+    border-color .2s ease,
+    background .2s ease;
+}
+
+.unit-index .unit-card:hover,
+.unit-index .unit-card:focus-visible {
+  border-color: var(--accent);
+  background: var(--panel-2);
+}
+
+.unit-card .unit-order {
+  padding: .45rem .65rem;
+  border-radius: 8px;
+  background: rgba(13, 242, 70, .08);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .unit-card .unit-order {
+  color: #08752c;
+}
+
+.unit-card strong {
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.unit-card small {
+  margin-top: .35rem;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.unit-arrow {
+  color: var(--muted);
+  font-size: 1.25rem;
+  transition: transform .2s ease;
+}
+
+.unit-card:hover .unit-arrow {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+@media (max-width: 600px) {
+
+  .unit-index .unit-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .65rem;
+    padding: 1rem;
+  }
+
+  .unit-card .unit-order {
+    justify-self: start;
+  }
+
+  .unit-card div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .unit-card .unit-arrow {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+}
+
+/* =========================================
+   DOCENCIA V2 · LEGIBILIDAD Y ACCESIBILIDAD
+========================================= */
+
+.doc-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+.doc-sidebar::-webkit-scrollbar {
+  width: 7px;
+}
+
+.doc-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.doc-sidebar::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 8px;
+}
+
+.doc-sidebar a {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.doc-sidebar a:focus-visible,
+.mobile-toc a:focus-visible,
+.unit-card:focus-visible,
+.unit-pager a:focus-visible,
+.carousel-button:focus-visible,
+.back-to-top:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+.section-tree a.is-current-section {
+  border-left: 2px solid var(--accent);
+  padding-left: .5rem;
+}
+
+/* Altura disponible del índice lateral */
+
+@media (min-width: 851px) {
+
+  .doc-sidebar {
+    max-height:
+      calc(100dvh - var(--header-height, 90px) - 2rem);
+  }
+
+}
+
+/* Facilitar la lectura de párrafos extensos */
+
+.unit-page .prose p,
+.unit-page .prose li {
+  line-height: 1.75;
+}
+
+/* Respetar preferencias de accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cycle-grid,
+  .module-grid {
+    scroll-behavior: auto;
+  }
+
+  .unit-card,
+  .unit-arrow,
+  .diagram-link,
+  .back-to-top {
+    transition: none;
+  }
+
+}
+
+
+/* =========================================
+   DOCENCIA V2 · IMPRESIÓN Y PDF
+========================================= */
+
+.unit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.unit-print-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+
+  padding: .65rem 1rem;
+
+  border: 1px solid var(--line);
+  border-radius: 9px;
+
+  background: var(--panel);
+  color: var(--text);
+
+  font: inherit;
+  font-size: .85rem;
+
+  cursor: pointer;
+}
+
+.unit-print-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.unit-print-button:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+/* Formato de impresión */
+
+@media print {
+
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html,
+  html[data-theme="dark"],
+  html[data-theme="light"] {
+    --text: #111;
+    --muted: #444;
+    --panel: #fff;
+    --panel-2: #fff;
+    --line: #bbb;
+    --accent: #222;
+    --accent-2: #333;
+
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+
+  body:has(.unit-page) > header,
+  body:has(.unit-page) > footer,
+  body:has(.unit-page) .topbar,
+  body:has(.unit-page) .site-header,
+  body:has(.unit-page) .site-footer,
+  .unit-page .doc-sidebar,
+  .unit-page .breadcrumbs,
+  .unit-page .mobile-toc,
+  .unit-page .unit-actions,
+  .unit-page .unit-pager,
+  .unit-page .back-to-top,
+  .unit-page .copy-button,
+  .unit-page .copy-btn,
+  .unit-page button {
+    display: none !important;
+  }
+
+  .unit-page,
+  .unit-page .container,
+  .unit-page .doc-layout,
+  .unit-page .doc-content,
+  .unit-page .prose {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+    background: #fff !important;
+    color: #111 !important;
+
+    box-shadow: none !important;
+  }
+
+  .unit-page h1 {
+    font-size: 21pt;
+    margin: 0 0 12pt;
+  }
+
+  .unit-page h2 {
+    font-size: 15pt;
+    margin-top: 18pt;
+  }
+
+  .unit-page h3 {
+    font-size: 12pt;
+  }
+
+  .unit-page h1,
+  .unit-page h2,
+  .unit-page h3,
+  .unit-page h4 {
+    color: #111 !important;
+    break-after: avoid-page;
+  }
+
+  .unit-page p,
+  .unit-page li {
+    color: #111 !important;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .unit-page img,
+  .unit-page svg {
+    max-width: 100% !important;
+    height: auto;
+  }
+
+  .unit-page figure,
+  .unit-page .diagram-link {
+    break-inside: avoid;
+  }
+
+  .unit-page pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+
+    background: #f5f5f5 !important;
+    color: #111 !important;
+
+    border: 1px solid #ccc;
+    padding: 8pt;
+
+    font-size: 8.5pt;
+    overflow: visible !important;
+  }
+
+  .unit-page pre code,
+  .unit-page pre code span {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    color: #111 !important;
+    background: transparent !important;
+  }
+
+  .unit-page table {
+    width: 100% !important;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+
+  .unit-page thead {
+    display: table-header-group;
+  }
+
+  .unit-page tr {
+    break-inside: avoid;
+  }
+
+  .unit-page th,
+  .unit-page td {
+    border: 1px solid #aaa;
+    padding: 5pt;
+    color: #111 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .unit-page .table-scroll,
+  .unit-page .table-wrap,
+  .unit-page .table-wrapper {
+    overflow: visible !important;
+    max-width: 100% !important;
+  }
+
+  .unit-page .callout,
+  .unit-page .activity {
+    background: #fff !important;
+    border: 1px solid #bbb;
+  }
+
+  .unit-page a {
+    color: #111 !important;
+    text-decoration: underline;
+  }
+
+  .unit-page .unit-meta {
+    margin-top: 20pt;
+    background: #fff !important;
+    break-inside: avoid;
+    font-size: 9pt;
   }
 
 }

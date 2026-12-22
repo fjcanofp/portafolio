@@ -1,10 +1,82 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+  /* =========================================
+   ALTURA DINÁMICA DE LA CABECERA
+========================================= */
+
+const siteHeader = document.querySelector(".site-header");
+
+if (siteHeader) {
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty(
+      "--header-height",
+      `${siteHeader.offsetHeight}px`
+    );
+  };
+
+  updateHeaderHeight();
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+  } else {
+    window.addEventListener("resize", updateHeaderHeight);
+  }
+}
+  
 const prefersReducedMotion =
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* =========================================
+   TABLAS RESPONSIVE
+========================================= */
 
+document.querySelectorAll(".prose table").forEach((table) => {
+
+  if (table.parentElement.classList.contains("table-scroll")) {
+    return;
+  }
+
+  const wrapper = document.createElement("div");
+
+  wrapper.className = "table-scroll";
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute("role", "region");
+  wrapper.setAttribute("aria-label", "Tabla desplazable");
+
+  table.parentNode.insertBefore(wrapper, table);
+  wrapper.appendChild(table);
+
+});
+
+/* =========================================
+   DOCENCIA V2 · AMPLIAR DIAGRAMAS
+========================================= */
+
+document.querySelectorAll(
+  '.unit-page .prose img[src*="/assets/docencia/"]'
+).forEach((img) => {
+
+  if (img.closest("a, button, picture")) return;
+
+  const link = document.createElement("a");
+  const name = img.alt.trim() || "Diagrama";
+
+  link.className = "diagram-link";
+  link.href = img.src;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.title = "Abrir a tamaño completo en otra pestaña";
+
+  link.setAttribute(
+    "aria-label",
+    name + ". " + link.title
+  );
+
+  img.before(link);
+  link.append(img);
+
+});
 /* =========================================
    COPIAR BLOQUES DE CÓDIGO
 ========================================= */
@@ -283,7 +355,8 @@ document
       posts: "Artículo",
       units: "Unidad",
       modules: "Módulo",
-      cycles: "Ciclo"
+      cycles: "Ciclo",
+      pages: "Página"
     };
 
 
@@ -296,29 +369,35 @@ document
         .replace(/'/g, "&#039;");
 
 
-    fetch("/search.json")
-      .then((response) => {
-
-        if (!response.ok) {
-          throw new Error("No se pudo cargar el índice de búsqueda.");
-        }
-
-        return response.json();
-
-      })
-      .then((data) => {
-
-        searchIndex = data;
-
-      })
-      .catch(() => {
-
-        if (searchStatus) {
-          searchStatus.textContent =
-            "El buscador no está disponible temporalmente.";
-        }
-
-      });
+  searchInput.disabled = true;
+  
+  if (searchStatus) {
+    searchStatus.textContent = "Cargando buscador...";
+  }
+  
+  fetch("/search.json")
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("No se pudo cargar el índice.");
+      }
+  
+      return response.json();
+    })
+    .then((data) => {
+      if (!Array.isArray(data)) {
+        throw new Error("Índice de búsqueda no válido.");
+      }
+  
+      searchIndex = data;
+      searchInput.disabled = false;
+      searchInput.dispatchEvent(new Event("input"));
+    })
+    .catch(() => {
+      if (searchStatus) {
+        searchStatus.textContent =
+          "El buscador no está disponible temporalmente.";
+      }
+    });
 
 
     const normalize = (text) =>
@@ -351,29 +430,84 @@ document
         }
 
 
-        const matches =
-          searchIndex
-            .filter((item) => {
 
-              const haystack =
-                normalize(
-                  `${item.title}
-                   ${item.description}
-                   ${item.content}`
-                );
+        const terms = [...new Set(
+          query.split(/\s+/).filter(Boolean)
+        )];
 
-              return haystack.includes(query);
+        const ranked = searchIndex
+          .map((item) => {
 
-            })
-            .slice(0, 20);
+            const title = normalize(item.title);
+            const description = normalize(item.description);
+            const content = normalize(item.content);
 
+            const haystack =
+              `${title} ${description} ${content}`;
+
+            const isMatch = terms.every(
+              term => haystack.includes(term)
+            );
+
+            if (!isMatch) {
+              return null;
+            }
+
+            let score = 0;
+
+            terms.forEach((term) => {
+
+              if (title.includes(term)) {
+                score += 10;
+              }
+
+              if (description.includes(term)) {
+                score += 5;
+              }
+
+              if (content.includes(term)) {
+                score += 1;
+              }
+
+            });
+
+            if (title.includes(query)) {
+              score += 20;
+            }
+
+            return { item, score };
+
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.score - a.score);
+
+        const totalMatches = ranked.length;
+
+        const matches = ranked
+          .slice(0, 20)
+          .map(entry => entry.item);
 
         if (searchStatus) {
 
-          searchStatus.textContent =
-            matches.length === 1
-              ? "1 resultado encontrado."
-              : `${matches.length} resultados encontrados.`;
+          if (totalMatches === 0) {
+
+            searchStatus.textContent =
+              "No se encontraron resultados.";
+
+          } else if (totalMatches === 1) {
+
+            searchStatus.textContent =
+              "1 resultado encontrado.";
+
+          } else {
+
+            searchStatus.textContent =
+              `${totalMatches} resultados encontrados.` +
+              (totalMatches > 20
+                ? " Mostrando los primeros 20."
+                : "");
+
+          }
 
         }
 

@@ -32,7 +32,7 @@ permalink: /proyectos/
         </div>
 
         <a class="button ghost"
-           href="{% post_url 2026-11-27-homelab-01-de-pi-hole-a-mi-laboratorio %}">
+           href="{{ '/homelab/' | relative_url }}">
           Descubrir el proyecto
         </a>
       </article>

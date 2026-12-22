@@ -1064,23 +1064,6 @@ html:not([lang]) .lang-block.lang-en {
 }
 
 @media (max-width: 920px) {
-  .topbar {
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-
-  .header-right {
-    width: 100%;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .site-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-  }
 
   .about-hero {
     grid-template-columns: 1fr;
@@ -1843,4 +1826,54 @@ html:not([lang]) .lang-block.lang-en {
     padding: .65rem;
   }
 
+}
+
+/* =========================================
+   V2 · TABLAS DE CONTENIDO
+========================================= */
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.table-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+}
+
+.prose th,
+.prose td {
+  padding: .75rem .9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose th {
+  color: var(--accent);
+  background: var(--panel);
+}
+
+.prose tbody tr:nth-child(even) {
+  background: rgba(88, 166, 255, .035);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 850px) {
+  .prose th,
+  .prose td {
+    padding: .65rem .75rem;
+  }
 }

@@ -95,10 +95,6 @@ toc:
     id: diagnostico
   - title: Kea vs Windows
     id: comparacion
-  - title: Práctica integrada
-    id: practica
-  - title: Evidencias
-    id: evidencias
   - title: Recursos
     id: recursos
   - title: Cierre
@@ -2009,7 +2005,7 @@ has aprendido el servicio.
 
 ## 18. Recursos y documentación oficial {#recursos}
 
-### DHCP
+### DHCP {#referencias-dhcp}
 
 - [Microsoft Learn · Instalar y configurar DHCP Server](https://learn.microsoft.com/es-es/windows-server/networking/technologies/dhcp/quickstart-install-configure-dhcp-server)
 - [Microsoft Learn · Ámbitos DHCP](https://learn.microsoft.com/es-es/windows-server/networking/technologies/dhcp/dhcp-scopes)
