@@ -332,9 +332,9 @@ Una impresora debe conservar siempre la misma dirección, pero queremos seguir a
 
 ---
 
-# PARTE I · LABORATORIO SEGURO {#laboratorio}
+## PARTE I · LABORATORIO SEGURO {#laboratorio}
 
-## 6. Reutilizamos SER-LAB
+### 6. Reutilizamos SER-LAB
 
 UT01 parte del laboratorio creado en UT00.
 
@@ -358,7 +358,7 @@ Un DHCP mal conectado puede responder a clientes que no forman parte del laborat
 
 ---
 
-## 7. Antes de instalar Kea
+### 7. Antes de instalar Kea
 
 En `ser-ser01`:
 
@@ -381,7 +381,7 @@ No memorices `enp0s8`.
 
 Comprueba cuál es la interfaz real de tu VM.
 
-### Prueba de ruta
+#### Prueba de ruta
 
 ```bash
 ip route get 10.10.10.20
@@ -389,7 +389,7 @@ ip route get 10.10.10.20
 
 La salida debe utilizar la NIC interna.
 
-### Ejercicio resuelto 3
+#### Ejercicio resuelto 3
 
 Si un destino de la LAN interna intenta salir por la NIC NAT, revisa la topología y las rutas antes de instalar DHCP.
 
@@ -397,7 +397,7 @@ Kea no arregla una red virtual mal construida.
 
 ---
 
-## 8. IPv4 estática y persistente en el servidor
+### 8. IPv4 estática y persistente en el servidor
 
 Un servidor DHCP necesita una dirección **estable** en la red a la que presta servicio.
 
@@ -426,7 +426,7 @@ networkctl status
 
 No mezcles varios gestores sobre la misma interfaz.
 
-### Opción A · NetworkManager
+#### Opción A · NetworkManager
 
 Primero identifica el nombre de la conexión:
 
@@ -453,7 +453,7 @@ ip -br address
 ip route
 ```
 
-### Opción B · ifupdown
+#### Opción B · ifupdown
 
 Si Debian utiliza `/etc/network/interfaces`, una configuración genérica puede ser:
 
@@ -479,7 +479,7 @@ ip -br address
 ip route
 ```
 
-### Opción C · systemd-networkd
+#### Opción C · systemd-networkd
 
 Ejemplo genérico:
 
@@ -506,7 +506,7 @@ ip -br address
 ip route
 ```
 
-### Comprobación obligatoria
+#### Comprobación obligatoria
 
 Una configuración persistente debe superar esta prueba:
 
@@ -526,7 +526,7 @@ Si después del reinicio la dirección desaparece, **no era persistente**.
 
 ---
 
-## 9. El cliente no debe tener IP fija en la LAN DHCP
+### 9. El cliente no debe tener IP fija en la LAN DHCP
 
 Antes de probar DHCP, la interfaz interna del cliente debe obtener configuración automáticamente.
 
@@ -549,9 +549,9 @@ systemd-networkd
 
 ---
 
-# PARTE II · CÓMO HABLA DHCP {#dora}
+## PARTE II · CÓMO HABLA DHCP {#dora}
 
-## 10. Puertos y difusión
+### 10. Puertos y difusión
 
 DHCPv4 utiliza UDP.
 
@@ -566,29 +566,29 @@ Por eso la negociación inicial utiliza difusión.
 
 ---
 
-## 11. DORA
+### 11. DORA
 
 ![Proceso DORA]({{ '/assets/docencia/ser/ut01/03_dora.svg' | relative_url }})
 
 *Figura 3. Discover, Offer, Request y ACK describen la negociación inicial más habitual.*
 
-### DHCPDISCOVER
+#### DHCPDISCOVER
 
 El cliente busca servidores.
 
-### DHCPOFFER
+#### DHCPOFFER
 
 Un servidor propone una dirección y determinadas opciones.
 
-### DHCPREQUEST
+#### DHCPREQUEST
 
 El cliente solicita la oferta elegida.
 
-### DHCPACK
+#### DHCPACK
 
 El servidor confirma la concesión.
 
-### Ejercicio resuelto 4
+#### Ejercicio resuelto 4
 
 En una captura aparecen dos `DHCPOFFER`.
 
@@ -606,7 +606,7 @@ En nuestro laboratorio eso debería hacernos revisar:
 
 ---
 
-## 12. DORA no es todo DHCP
+### 12. DORA no es todo DHCP
 
 También existen:
 
@@ -621,7 +621,7 @@ DORA es el punto de partida, no todo el protocolo.
 
 ---
 
-## 13. Campos que merece la pena reconocer
+### 13. Campos que merece la pena reconocer
 
 | Campo | Para qué nos sirve |
 |---|---|
@@ -637,15 +637,15 @@ DORA es el punto de partida, no todo el protocolo.
 | Option 58 | T1 |
 | Option 59 | T2 |
 
-### Ejercicio resuelto 5
+#### Ejercicio resuelto 5
 
 Si dos servidores envían ofertas al mismo cliente, **Option 54 · Server Identifier** ayuda a identificar quién respondió.
 
 ---
 
-# PARTE III · POLÍTICA DE DIRECCIONAMIENTO {#direccionamiento}
+## PARTE III · POLÍTICA DE DIRECCIONAMIENTO {#direccionamiento}
 
-## 14. Subred, pool, infraestructura y reservas
+### 14. Subred, pool, infraestructura y reservas
 
 Antes de abrir el editor debemos diseñar.
 
@@ -673,7 +673,7 @@ No entregues dinámicamente:
 - direcciones reservadas;
 - otras direcciones estáticas conocidas.
 
-### La decisión importante
+#### La decisión importante
 
 Un buen plan no consiste en copiar siempre:
 
@@ -696,7 +696,7 @@ el diseño puede crecer
 
 ---
 
-## 15. Dimensionar un pool
+### 15. Dimensionar un pool
 
 Un `/24` no significa:
 
@@ -713,7 +713,7 @@ reservas
 crecimiento
 ```
 
-### Ejercicio resuelto 6
+#### Ejercicio resuelto 6
 
 Tenemos:
 
@@ -727,7 +727,7 @@ Un pool de 10 direcciones no sería suficiente.
 
 El pool debe cubrir el pico de clientes dinámicos con un margen razonable.
 
-### Si una tarea te indica una capacidad
+#### Si una tarea te indica una capacidad
 
 Si el enunciado exige, por ejemplo:
 
@@ -747,7 +747,7 @@ broadcast
 
 ---
 
-## 16. Tiempo de concesión
+### 16. Tiempo de concesión
 
 ![Ciclo de concesión]({{ '/assets/docencia/ser/ut01/05_lease_tiempos.svg' | relative_url }})
 
@@ -769,7 +769,7 @@ T1 < T2 < Lease
 
 No copies estos valores sin analizar el escenario.
 
-### ¿Qué ocurre si el cliente se apaga?
+#### ¿Qué ocurre si el cliente se apaga?
 
 Una concesión **no desaparece automáticamente** en el mismo instante en que el cliente se apaga o se desconecta.
 
@@ -789,7 +789,7 @@ Esta diferencia es importante cuando interpretamos el fichero de leases.
 
 ---
 
-## 17. Opciones DHCP
+### 17. Opciones DHCP
 
 | Opción | Contenido |
 |---|---|
@@ -803,7 +803,7 @@ Esta diferencia es importante cuando interpretamos el fichero de leases.
 | 58 | T1 |
 | 59 | T2 |
 
-### En la ruta base de UT01
+#### En la ruta base de UT01
 
 No anunciaremos gateway si la red interna no tiene una pasarela real.
 
@@ -819,9 +819,9 @@ Sí podemos observar:
 
 ---
 
-# PARTE IV · KEA EN DEBIAN 13 {#kea}
+## PARTE IV · KEA EN DEBIAN 13 {#kea}
 
-## 18. Instalar Kea y herramientas
+### 18. Instalar Kea y herramientas
 
 ```bash
 sudo apt update
@@ -838,7 +838,7 @@ dpkg -l | grep kea-dhcp4-server
 
 ---
 
-## 19. Copia de seguridad
+### 19. Copia de seguridad
 
 ```bash
 sudo cp -a /etc/kea/kea-dhcp4.conf /etc/kea/kea-dhcp4.conf.bak
@@ -852,7 +852,7 @@ sudo nano /etc/kea/kea-dhcp4.conf
 
 ---
 
-## 20. Configuración base de ejemplo
+### 20. Configuración base de ejemplo
 
 Este bloque sirve para **entender la estructura de Kea**. No es la solución de ninguna tarea evaluable.
 
@@ -897,7 +897,7 @@ Sustituye `INTERFAZ_LAN` y los datos de ejemplo cuando construyas tu propio esce
 }
 ```
 
-### Qué significa cada bloque
+#### Qué significa cada bloque
 
 | Bloque | Función |
 |---|---|
@@ -913,7 +913,7 @@ Sustituye `INTERFAZ_LAN` y los datos de ejemplo cuando construyas tu propio esce
 
 ---
 
-## 21. Validar antes de aplicar
+### 21. Validar antes de aplicar
 
 ```bash
 sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
@@ -942,7 +942,7 @@ sudo ss -lunp | grep ':67'
 
 ---
 
-## 22. Orden de trabajo recomendado
+### 22. Orden de trabajo recomendado
 
 ```text
 1. entender el requisito
@@ -961,9 +961,9 @@ Este orden es un **método de trabajo**, no la solución de una práctica concre
 
 ---
 
-# PARTE V · CLIENTES Y CONCESIONES {#clientes}
+## PARTE V · CLIENTES Y CONCESIONES {#clientes}
 
-## 23. Cliente Windows
+### 23. Cliente Windows
 
 Configura la NIC de laboratorio para obtener IPv4 automáticamente.
 
@@ -990,7 +990,7 @@ No esperes gateway en una LAN que no tenga uno.
 
 ---
 
-## 24. Cliente Debian
+### 24. Cliente Debian
 
 Primero identifica el gestor:
 
@@ -998,7 +998,7 @@ Primero identifica el gestor:
 systemctl is-active NetworkManager systemd-networkd networking
 ```
 
-### NetworkManager
+#### NetworkManager
 
 ```bash
 nmcli device status
@@ -1013,7 +1013,7 @@ sudo nmcli connection down "NOMBRE_CONEXION"
 sudo nmcli connection up "NOMBRE_CONEXION"
 ```
 
-### ifupdown
+#### ifupdown
 
 Perfil:
 
@@ -1035,7 +1035,7 @@ No copies un nombre de interfaz sin comprobar el real.
 
 ---
 
-## 25. Primera concesión
+### 25. Primera concesión
 
 Servidor:
 
@@ -1051,7 +1051,7 @@ sudo head -n 5 /var/lib/kea/kea-leases4.csv
 
 La IP del cliente y la registrada por Kea deben ser coherentes.
 
-### Qué es una lease
+#### Qué es una lease
 
 Una **lease** es una concesión temporal.
 
@@ -1065,7 +1065,7 @@ Significa:
 
 ---
 
-## 26. Capturar DHCP con tcpdump
+### 26. Capturar DHCP con tcpdump
 
 ```bash
 sudo tcpdump -ni INTERFAZ -vv 'udp port 67 or udp port 68'
@@ -1088,7 +1088,7 @@ ACK
 
 ---
 
-## 27. Wireshark
+### 27. Wireshark
 
 Filtro:
 
@@ -1112,7 +1112,7 @@ Identifica al menos:
 
 *Figura 6. Captura, lease y estado del cliente deben contar la misma historia.*
 
-### Pregunta clave
+#### Pregunta clave
 
 ¿Cómo puede enviar un cliente `DHCPDISCOVER` si todavía no tiene una IPv4 válida?
 
@@ -1120,9 +1120,9 @@ Porque la fase inicial utiliza **difusión** y los puertos UDP definidos por DHC
 
 ---
 
-# PARTE VI · RESERVAS Y OPCIONES {#reservas}
+## PARTE VI · RESERVAS Y OPCIONES {#reservas}
 
-## 28. Reserva por dirección MAC
+### 28. Reserva por dirección MAC
 
 Obtén la MAC real de la interfaz que participa en el laboratorio.
 
@@ -1170,7 +1170,7 @@ La IP reservada debe:
 
 ---
 
-## 29. Reserva DHCP no es IP manual
+### 29. Reserva DHCP no es IP manual
 
 Con reserva:
 
@@ -1190,7 +1190,7 @@ Con IP manual, la dirección se configura directamente en el cliente.
 
 ---
 
-## 30. Añadir gateway solo si existe
+### 30. Añadir gateway solo si existe
 
 Si incorporamos una pasarela real:
 
@@ -1211,7 +1211,7 @@ Si no existe pasarela, no la anunciamos.
 
 ---
 
-## 31. Añadir DNS cuando exista
+### 31. Añadir DNS cuando exista
 
 Cuando implantemos un DNS real:
 
@@ -1228,9 +1228,9 @@ Eso no demuestra que DNS funcione correctamente.
 
 ---
 
-# PARTE VII · DIAGNÓSTICO {#diagnostico}
+## PARTE VII · DIAGNÓSTICO {#diagnostico}
 
-## 32. Escalera DHCP
+### 32. Escalera DHCP
 
 ![Escalera de diagnóstico DHCP]({{ '/assets/docencia/ser/ut01/07_diagnostico_dhcp.svg' | relative_url }})
 
@@ -1253,7 +1253,7 @@ Orden recomendado:
 
 ---
 
-## 33. Cliente Windows obtiene 169.254.x.x
+### 33. Cliente Windows obtiene 169.254.x.x
 
 Una dirección APIPA suele indicar que Windows no ha conseguido una concesión útil.
 
@@ -1286,7 +1286,7 @@ Si llega Discover pero no Offer, investiga:
 
 ---
 
-## 34. Kea valida pero no arranca
+### 34. Kea valida pero no arranca
 
 ```bash
 sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
@@ -1306,7 +1306,7 @@ La configuración puede ser sintácticamente válida y fallar al aplicarse al si
 
 ---
 
-## 35. Dos ofertas
+### 35. Dos ofertas
 
 Síntoma:
 
@@ -1330,7 +1330,7 @@ Posibles causas:
 
 ---
 
-## 36. IP correcta pero no navega
+### 36. IP correcta pero no navega
 
 No concluyas:
 
@@ -1344,7 +1344,7 @@ cliente ↔ servidor dentro de la LAN
 
 ---
 
-## 37. Reserva ignorada
+### 37. Reserva ignorada
 
 Compara:
 
@@ -1358,9 +1358,9 @@ No cambies cosas al azar hasta saber qué identidad presenta el cliente.
 
 ---
 
-# PARTE VIII · INDIVIDUALIZACIÓN {#individualizacion}
+## PARTE VIII · INDIVIDUALIZACIÓN {#individualizacion}
 
-## 38. Tu variante no es una solución precalculada
+### 38. Tu variante no es una solución precalculada
 
 Las tareas del módulo utilizan datos individualizados para que cada alumno construya y pueda defender su propio escenario.
 
@@ -1376,7 +1376,7 @@ M → número máximo de equipos que deben poder obtener concesión dinámica si
 
 El enunciado concretará cómo afectan `P`, `L` y, cuando proceda, `M` al escenario.
 
-### Qué puede cambiar entre alumnos
+#### Qué puede cambiar entre alumnos
 
 Pueden variar:
 
@@ -1387,7 +1387,7 @@ Pueden variar:
 - nombre de red virtual;
 - determinados requisitos de la incidencia.
 
-### Número máximo de equipos y tamaño del pool
+#### Número máximo de equipos y tamaño del pool
 
 Si una práctica indica:
 
@@ -1421,7 +1421,7 @@ número máximo de equipos
 número mínimo de direcciones útiles en el pool
 ```
 
-### Qué debes decidir tú
+#### Qué debes decidir tú
 
 Aunque la tarea te proporcione una red y unas restricciones, tendrás que decidir de forma razonada:
 
@@ -1450,7 +1450,7 @@ Una solución será válida si:
 - funciona;
 - y puedes justificarla.
 
-### Ejemplo didáctico que NO pertenece a la práctica final
+#### Ejemplo didáctico que NO pertenece a la práctica final
 
 Supongamos:
 
@@ -1474,9 +1474,9 @@ La web te enseña los criterios. En la tarea tendrás que construir **tu propio 
 
 ---
 
-# PARTE IX · DHCP RELAY {#relay}
+## PARTE IX · DHCP RELAY {#relay}
 
-## 39. Un único servidor DHCP para dos redes
+### 39. Un único servidor DHCP para dos redes
 
 Hasta ahora Kea ha atendido clientes situados en su misma LAN.
 
@@ -1509,7 +1509,7 @@ pero solo existe un servidor Kea
 
 ---
 
-## 40. Por qué necesitamos un relay
+### 40. Por qué necesitamos un relay
 
 La negociación DHCP inicial utiliza difusión.
 
@@ -1545,7 +1545,7 @@ El relay:
 
 ---
 
-## 41. Topología y máquinas necesarias
+### 41. Topología y máquinas necesarias
 
 Para esta ampliación necesitamos tres roles:
 
@@ -1557,7 +1557,7 @@ Para esta ampliación necesitamos tres roles:
 
 Podemos reutilizar un cliente de Red A para comprobar que lo ya existente continúa funcionando.
 
-### Servidor Kea
+#### Servidor Kea
 
 El servidor permanece conectado a Red A.
 
@@ -1565,7 +1565,7 @@ El servidor permanece conectado a Red A.
 
 Si Kea estuviera directamente conectado también a Red B, ya no estaríamos comprobando relay.
 
-### Relay
+#### Relay {#relay-topologia}
 
 El relay necesita dos NIC de laboratorio:
 
@@ -1581,13 +1581,13 @@ NIC A → 10.44.0.254/24
 NIC B → 10.55.0.254/24
 ```
 
-### Cliente B
+#### Cliente B
 
 Su NIC de laboratorio se conecta a Red B y debe obtener IPv4 automáticamente.
 
 ---
 
-## 42. Preparar el equipo relay
+### 42. Preparar el equipo relay
 
 Antes de modificar nada:
 
@@ -1618,7 +1618,7 @@ ip route
 
 El relay debe tener presencia directa en ambas redes.
 
-### Instalar el servicio
+#### Instalar el servicio
 
 ```bash
 sudo apt update
@@ -1661,7 +1661,7 @@ sudo journalctl -u isc-dhcp-relay -b -n 50 --no-pager
 
 ---
 
-## 43. Kea debe conocer las dos subredes
+### 43. Kea debe conocer las dos subredes
 
 Kea continúa escuchando en la interfaz del servidor conectada a Red A.
 
@@ -1717,7 +1717,7 @@ systemctl status kea-dhcp4-server --no-pager
 
 ---
 
-## 44. `giaddr`: cómo sabe Kea de qué red viene el cliente
+### 44. `giaddr`: cómo sabe Kea de qué red viene el cliente
 
 Cuando el cliente de Red B envía su `DHCPDISCOVER`, el relay lo recibe.
 
@@ -1747,17 +1747,17 @@ Por eso `giaddr` es especialmente útil al analizar una negociación que ha atra
 
 ---
 
-## 45. Verificar las dos redes
+### 45. Verificar las dos redes
 
-### Cliente A · Red A
+#### Cliente A · Red A
 
 Debe recibir una dirección perteneciente al **pool A**.
 
-### Cliente B · Red B
+#### Cliente B · Red B
 
 Debe recibir una dirección perteneciente al **pool B**, no al pool A.
 
-### Servidor Kea
+#### Servidor Kea
 
 ```bash
 sudo tail -n 20 /var/lib/kea/kea-leases4.csv
@@ -1765,14 +1765,14 @@ sudo tail -n 20 /var/lib/kea/kea-leases4.csv
 
 Deben aparecer concesiones coherentes con ambas redes.
 
-### Relay
+#### Relay {#relay-1}
 
 ```bash
 systemctl status isc-dhcp-relay --no-pager
 sudo journalctl -u isc-dhcp-relay -b -n 50 --no-pager
 ```
 
-### Captura
+#### Captura
 
 ```bash
 sudo tcpdump -ni INTERFAZ -vv 'udp port 67 or udp port 68'
@@ -1795,7 +1795,7 @@ yiaddr
 
 ---
 
-## 46. Prueba de regresión
+### 46. Prueba de regresión
 
 Antes:
 
@@ -1826,9 +1826,9 @@ Una ampliación que consigue atender Red B pero rompe Red A **no está terminada
 
 ---
 
-# PARTE X · CASOS RESUELTOS {#casos}
+## PARTE X · CASOS RESUELTOS {#casos}
 
-## 47. Caso A · cliente con dirección automática de emergencia
+### 47. Caso A · cliente con dirección automática de emergencia
 
 Síntoma:
 
@@ -1848,7 +1848,7 @@ Si llega y no existe respuesta útil, investiga servidor, interfaz, subred, pool
 
 ---
 
-## 48. Caso B · configuración válida, servicio no operativo
+### 48. Caso B · configuración válida, servicio no operativo
 
 Una validación sintáctica correcta no garantiza que el servicio pueda arrancar con el sistema real.
 
@@ -1874,7 +1874,7 @@ Kea no puede aplicar la configuración
 
 ---
 
-## 49. Caso C · aparecen respuestas inesperadas
+### 49. Caso C · aparecen respuestas inesperadas
 
 Si un cliente recibe una oferta de otro rango:
 
@@ -1893,7 +1893,7 @@ Busca:
 
 ---
 
-## 50. Caso D · reserva que no se aplica
+### 50. Caso D · reserva que no se aplica
 
 No concluyas directamente que la sintaxis es incorrecta.
 
@@ -1912,7 +1912,7 @@ La pregunta importante es:
 
 ---
 
-## 51. Caso E · Red A funciona y Red B no obtiene DHCP mediante relay
+### 51. Caso E · Red A funciona y Red B no obtiene DHCP mediante relay
 
 Si Red A sigue funcionando y Red B no:
 
@@ -1949,9 +1949,9 @@ sudo tcpdump -ni INTERFAZ -vv 'udp port 67 or udp port 68'
 
 ---
 
-# PARTE XI · CHULETA OPERATIVA {#chuleta}
+## PARTE XI · CHULETA OPERATIVA {#chuleta}
 
-## Servidor
+### Servidor
 
 ```bash
 ip -br link
@@ -1977,7 +1977,7 @@ sudo journalctl -u kea-dhcp4-server -b -n 50 --no-pager
 sudo tail -n 20 /var/lib/kea/kea-leases4.csv
 ```
 
-## Captura
+### Captura
 
 ```bash
 sudo tcpdump -ni INTERFAZ -vv 'udp port 67 or udp port 68'
@@ -1995,7 +1995,7 @@ Wireshark:
 dhcp
 ```
 
-## Windows
+### Windows
 
 ```bat
 ipconfig /all
@@ -2004,7 +2004,7 @@ ipconfig /renew
 ipconfig /all
 ```
 
-## Debian con NetworkManager
+### Debian con NetworkManager
 
 ```bash
 nmcli device status
@@ -2014,7 +2014,7 @@ ip -br address
 ip route
 ```
 
-## Relay Debian
+### Relay Debian
 
 ```bash
 ip -br link
@@ -2042,9 +2042,9 @@ OPTIONS=""
 
 ---
 
-# PARTE XII · AMPLIACIÓN {#ampliacion}
+## PARTE XII · AMPLIACIÓN {#ampliacion}
 
-## 52. Escalar el diseño a más redes
+### 52. Escalar el diseño a más redes
 
 El laboratorio de esta UT utiliza dos redes para comprender el patrón.
 
@@ -2075,7 +2075,7 @@ En SER nos quedamos con el escenario de dos redes.
 
 ---
 
-## 53. DHCP y DNS
+### 53. DHCP y DNS
 
 ```text
 DHCP
@@ -2099,7 +2099,7 @@ Cada servicio debe comprobarse por separado.
 
 ---
 
-## 54. Segunda implementación: Windows Server 2025
+### 54. Segunda implementación: Windows Server 2025
 
 El protocolo DHCP no cambia porque cambie la plataforma.
 
@@ -2131,14 +2131,14 @@ Trabajaremos:
 ➡️ **[Continuar: DHCP en Windows Server 2025]({{ '/docencia/smr/ser/ut01-windows/' | relative_url }})**
 ---
 
-# PARTE XIII · REFERENCIAS OFICIALES {#referencias}
+## PARTE XIII · REFERENCIAS OFICIALES {#referencias}
 
-## Currículo
+### Currículo
 
 - [Decreto 272/2009, de 28 de diciembre · currículo de SMR en Extremadura](https://doe.juntaex.es/eli/es-ex/d/2009/12/28/272/dof/spa/pdf)
 - [Real Decreto 1691/2007 · título de Técnico en Sistemas Microinformáticos y Redes](https://www.boe.es/buscar/doc.php?id=BOE-A-2008-819)
 
-## DHCP y Kea
+### DHCP y Kea
 
 - [ISC Kea · DHCPv4 Server](https://kea.readthedocs.io/en/latest/arm/dhcp4-srv.html)
 - [ISC Kea · Configuration Examples](https://kea.readthedocs.io/en/latest/config-examples.html)
@@ -2147,7 +2147,7 @@ Trabajaremos:
 - [RFC 2131 · Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131.html)
 - [RFC 2132 · DHCP Options](https://www.rfc-editor.org/rfc/rfc2132.html)
 
-## Herramientas
+### Herramientas
 
 - [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/)
 - [Microsoft · `ipconfig`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig)
@@ -2155,7 +2155,7 @@ Trabajaremos:
 
 ---
 
-# 55. Puente hacia UT02
+## 55. Puente hacia UT02
 
 Al terminar UT01 deberías poder responder:
 
